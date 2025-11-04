@@ -31,8 +31,8 @@ export function RegisterForm() {
     skills: [""],
     trainings: [{ name: "", provider: "", date: "", certificate: null as File | null }],
     profileImage: null as File | null,
-    cvPdf: null as File | null,
-    cvWord: null as File | null,
+  // CV file for registration
+  cvFile: null as File | null,
     // New flags for benefits
     freeVisa: false,
     freeTicket: false,

@@ -269,7 +269,7 @@ export function ProfessionalInfoStep({ formData, setFormData, onPrev, onSubmit }
         </CardContent>
       </Card>
 
-      {/* Profile Image & CV */}
+      {/* Profile Image (CV uploads removed from registration) */}
       <Card>
         <CardHeader className="pb-3">
           <CardTitle className="text-lg flex items-center gap-2">
@@ -291,30 +291,17 @@ export function ProfessionalInfoStep({ formData, setFormData, onPrev, onSubmit }
             )}
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <Label className="text-sm font-medium">CV (PDF)</Label>
-              <FileUpload
-                accept=".pdf"
-                onFileSelect={(file) => setFormData({ ...formData, cvPdf: file })}
-                placeholder="Upload CV in PDF"
-                className="mt-1"
-              />
-              {formData.cvPdf && <p className="text-sm text-muted-foreground mt-1">Selected: {formData.cvPdf.name}</p>}
-            </div>
-
-            <div>
-              <Label className="text-sm font-medium">CV (Word)</Label>
-              <FileUpload
-                accept=".doc,.docx"
-                onFileSelect={(file) => setFormData({ ...formData, cvWord: file })}
-                placeholder="Upload CV in Word"
-                className="mt-1"
-              />
-              {formData.cvWord && (
-                <p className="text-sm text-muted-foreground mt-1">Selected: {formData.cvWord.name}</p>
-              )}
-            </div>
+          <div>
+            <Label className="text-sm font-medium">CV (PDF or Word)</Label>
+            <FileUpload
+              accept=".pdf,.doc,.docx"
+              onFileSelect={(file) => setFormData({ ...formData, cvFile: file })}
+              placeholder="Upload your CV (PDF or Word)"
+              className="mt-1"
+            />
+            {formData.cvFile && (
+              <p className="text-sm text-muted-foreground mt-1">Selected: {formData.cvFile.name}</p>
+            )}
           </div>
 
           {/* New benefit flags: Free Visa / Free Ticket */}
